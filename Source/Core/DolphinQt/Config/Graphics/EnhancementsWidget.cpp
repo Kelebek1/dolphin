@@ -159,6 +159,7 @@ void EnhancementsWidget::CreateWidgets()
                      Config::GFX_ENHANCE_ARBITRARY_MIPMAP_DETECTION, m_game_layer);
   m_arbitrary_mipmap_detection->setEnabled(!ReadSetting(Config::GFX_ENABLE_GPU_TEXTURE_DECODING));
   m_hdr = new ConfigBool(tr("HDR Post-Processing"), Config::GFX_ENHANCE_HDR_OUTPUT, m_game_layer);
+  m_10bitOutput = new ConfigBool(tr("10-bit Output"), Config::GFX_ENHANCE_10BIT_OUTPUT, m_game_layer);
 
   int row = 0;
   enhancements_layout->addWidget(new QLabel(tr("Internal Resolution:")), row, 0);
@@ -201,6 +202,8 @@ void EnhancementsWidget::CreateWidgets()
   enhancements_layout->addWidget(m_disable_copy_filter, row, 0);
   enhancements_layout->addWidget(m_hdr, row, 1, 1, -1);
   ++row;
+
+  enhancements_layout->addWidget(m_10bitOutput, row, 0);
 
   // Stereoscopy
   auto* stereoscopy_box = new QGroupBox(tr("Stereoscopy"));
@@ -562,6 +565,11 @@ void EnhancementsWidget::AddDescriptions()
       "post-process shaders to work, and allows to fully display the PAL and NTSC-J color spaces."
       "<br><br>Note that games still render in SDR internally."
       "<br><br><dolphin_emphasis>If unsure, leave this unchecked.</dolphin_emphasis>");
+  static const char TR_10BIT_OUTPUT_DESCRIPTION[] = QT_TR_NOOP(
+      "Enables the use of 10-bit framebuffers for the host."
+      "<br>Disable this if your screen flickers while Dolphin has focus."
+      "<br><br><dolphin_emphasis>If unsure, leave this checked.</dolphin_emphasis>"
+  );
 
   m_ir_combo->SetTitle(tr("Internal Resolution"));
   m_ir_combo->SetDescription(tr(TR_INTERNAL_RESOLUTION_DESCRIPTION));

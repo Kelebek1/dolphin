@@ -199,7 +199,7 @@ bool SwapChain::SelectSurfaceFormat()
   // "g_ActiveConfig" might not have been been updated yet.
   if (g_Config.bHDR && surface_format_RGBA16F_scRGB)
     surface_format = surface_format_RGBA16F_scRGB;
-  else if (surface_format_RGB10_A2)
+  else if (g_Config.b10bitOutput && surface_format_RGB10_A2)
     surface_format = surface_format_RGB10_A2;
   else if (surface_format_RGBA8)
     surface_format = surface_format_RGBA8;

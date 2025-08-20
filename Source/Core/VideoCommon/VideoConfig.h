@@ -221,6 +221,7 @@ struct VideoConfig final
   bool bArbitraryMipmapDetection = false;
   float fArbitraryMipmapDetectionThreshold = 0;
   bool bHDR = false;
+  bool b10bitOutput = true;
 
   // Color Correction
   struct
